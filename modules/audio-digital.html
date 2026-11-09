@@ -114,11 +114,38 @@
           <p><strong>Exemplo:</strong> quando alguém ouve sua mensagem, o aparelho faz o caminho de volta.</p>
         </article>
         </div>
-        
+        <div class="audio-voice-comparison" aria-labelledby="voice-comparison-title">
+          <div class="audio-topic-heading">
+            <h3 id="voice-comparison-title">Antes e depois da edição</h3>
+            <p>Compare a gravação original com a versão editada pelo grupo.</p>
+          </div>
+          <div class="audio-player-grid">
+            <figure class="audio-player-card">
+              <figcaption>
+                <h4>Antes · Gravação original (WAV)</h4>
+                <p>Arquivo original fornecido pelo grupo.</p>
+              </figcaption>
+              <audio controls preload="metadata" aria-label="Gravação original da voz em WAV">
+                <source src="../assets/audio/voz_original.wav" type="audio/wav">
+                Seu navegador não oferece suporte à reprodução deste arquivo WAV.
+              </audio>
+            </figure>
+            <figure class="audio-player-card">
+              <figcaption>
+                <h4>Depois · Gravação editada (WAV)</h4>
+                <p>Versão editada pelo grupo; os efeitos específicos aplicados não foram informados.</p>
+              </figcaption>
+              <audio controls preload="metadata" aria-label="Gravação editada da voz em WAV">
+                <source src="../assets/audio/voz_editada.wav" type="audio/wav">
+                Seu navegador não oferece suporte à reprodução deste arquivo WAV.
+              </audio>
+            </figure>
+          </div>
+        </div>
         <figure class="audio-digitization" aria-labelledby="digitization-title">
           <figcaption>
             <h3 id="digitization-title">Animação interativa: como o som se torna digital</h3>
-            <p id="digitization-description">Veja como o sinal é medido e cada medida é aproximada a um nível disponível. Este é um esquema didático, não uma conversão de áudio real; os níveis são ilustrativos e a amplitude é normalizada.</p>
+            <p id="digitization-description">Esquema didático com amplitude normalizada; não converte nem reproduz uma gravação real.</p>
           </figcaption>
           <div id="digitization-visual" hidden>
             <canvas id="digitization-canvas" width="720" height="300" role="img" aria-label="Sinal analógico com pontos de amostragem e níveis de quantização" aria-describedby="digitization-description digitization-legend">O sinal é medido em instantes regulares e cada medida é aproximada a um dos níveis disponíveis.</canvas>
@@ -133,6 +160,14 @@
             <button type="button" id="digitization-pause" disabled>Pausar</button>
             <button type="button" id="digitization-reset">Reiniciar</button>
           </div>
+          <aside class="audio-animation-notes" aria-labelledby="digitization-notes-title">
+            <h4 id="digitization-notes-title">Como a animação funciona</h4>
+            <p>É desenhada em um Canvas 2D do HTML5 com JavaScript; o CSS organiza sua apresentação. Não usa arquivo de áudio nem biblioteca externa.</p>
+            <ol class="audio-animation-steps">
+              <li><strong>4 segundos · Amostragem:</strong> a linha verde representa o sinal analógico. Círculos azuis aparecem em instantes regulares e o card Amostragem fica destacado.</li>
+              <li><strong>4->8 segundos · Quantização:</strong> quadrados amarelos indicam o nível disponível mais próximo de cada amostra e o card Quantização fica destacado.</li>
+            </ol>
+          </aside>
           <p id="digitization-status" class="audio-animation-status" role="status" aria-live="polite"></p>
           <noscript><p>A descrição do esquema e os cards abaixo explicam as etapas sem JavaScript.</p></noscript>
         </figure>
@@ -163,6 +198,11 @@
               <h4 id="mp3-format">MP3</h4>
               <p>Compressão com perdas, que descarta parte da informação para reduzir o tamanho.</p>
               <p><strong>Uso:</strong> compartilhar áudio usando menos espaço.</p>
+              <p class="audio-player-label">Exemplo comprimido · voz editada</p>
+              <audio controls preload="metadata" aria-label="Exemplo MP3 comprimido da voz editada">
+                <source src="../assets/audio/voz_editada.mp3" type="audio/mpeg">
+                Seu navegador não oferece suporte à reprodução deste arquivo MP3.
+              </audio>
             </article>
             <article class="audio-format-card" aria-labelledby="flac-format">
               <h4 id="flac-format">FLAC</h4>

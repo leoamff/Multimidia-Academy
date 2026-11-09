@@ -211,6 +211,67 @@
   margin: 0;
 }
 
+.audio-voice-comparison {
+  margin-top: 28px;
+}
+
+.audio-topic-heading {
+  margin-bottom: 14px;
+}
+
+.audio-topic-heading h3 {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.audio-topic-heading p,
+.audio-player-card p {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.audio-player-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.audio-player-card {
+  min-width: 0;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-panel);
+}
+
+.audio-player-card h4 {
+  margin: 0 0 6px;
+  color: var(--color-green);
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.audio-player-card p {
+  margin: 0 0 14px;
+}
+
+.audio-player-card audio,
+.audio-format-card audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.audio-player-label {
+  margin-top: 14px !important;
+  font-weight: 600;
+}
+
 .audio-digitization {
   margin: 28px 0;
   padding-block: 24px;
@@ -322,6 +383,51 @@
   font-size: 13px;
 }
 
+.audio-animation-notes {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-left: 2px solid var(--color-green);
+  background: rgba(193, 245, 107, 0.06);
+}
+
+.audio-animation-notes h4 {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.audio-animation-notes > p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.audio-animation-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.audio-animation-steps li {
+  min-width: 0;
+  padding-left: 2px;
+  overflow-wrap: anywhere;
+}
+
+.audio-animation-steps li::marker {
+  color: var(--color-green);
+}
+
+.audio-animation-steps strong {
+  color: var(--color-text);
+}
+
 @media (max-width: 900px) {
   .audio-recording-steps {
     grid-template-columns: minmax(0, 1fr);
@@ -342,6 +448,14 @@
 }
 
 @media (max-width: 620px) {
+  .audio-animation-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audio-player-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .audio-format-grid {
     grid-template-columns: minmax(0, 1fr);
   }
