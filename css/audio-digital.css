@@ -199,6 +199,42 @@
   color: var(--color-text);
 }
 
+.audio-midi-preview {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line);
+}
+
+.audio-midi-preview h4 {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.audio-midi-preview p {
+  margin-bottom: 12px;
+}
+
+.audio-midi-preview audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.audio-midi-download {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 8px;
+  color: var(--color-green);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .audio-media-slot {
   margin-top: 24px;
   padding-block: 16px;
