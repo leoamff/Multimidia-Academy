@@ -199,21 +199,36 @@
   color: var(--color-text);
 }
 
+.audio-concept-list {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.audio-concept-list li + li {
+  margin-top: 8px;
+}
+
 .audio-midi-preview {
-  margin-top: 16px;
-  padding-top: 14px;
+  max-width: 760px;
+  margin: 28px 0 0;
+  padding-top: 24px;
   border-top: 1px solid var(--color-line);
 }
 
-.audio-midi-preview h4 {
+.audio-midi-preview h3 {
   margin: 0 0 6px;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 19px;
+  font-weight: 500;
 }
 
 .audio-midi-preview p {
   margin-bottom: 12px;
+  color: var(--color-muted);
+  font-size: 13px;
 }
 
 .audio-midi-preview audio {
@@ -223,28 +238,36 @@
   min-width: 0;
 }
 
-.audio-midi-download {
+.audio-player-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.audio-player-controls audio {
+  flex: 1 1 200px;
+}
+
+.audio-download {
   display: inline-flex;
+  min-width: 44px;
   min-height: 44px;
   align-items: center;
-  margin-top: 8px;
+  justify-content: center;
+  gap: 5px;
+  padding-inline: 8px;
   color: var(--color-green);
-  font-size: 13px;
+  font-size: 24px;
+}
+
+.audio-download-format {
+  font-size: 12px;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
-.audio-media-slot {
-  margin-top: 24px;
-  padding-block: 16px;
-  border-top: 1px dashed var(--color-line);
-  color: var(--color-muted);
-  font-size: 13px;
-}
-
-.audio-media-slot p {
-  margin: 0;
+.audio-download:hover {
+  color: var(--color-text);
 }
 
 .audio-voice-comparison {
@@ -301,6 +324,48 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
+}
+
+.audio-player-card .media-production,
+.audio-format-card .media-production {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.audio-video-demo {
+  margin: 24px 0 0;
+}
+
+.audio-video-demo h4 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.audio-video-demo > p:not(.media-production) {
+  max-width: 760px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.audio-video-demo figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.audio-video-demo figcaption {
+  margin-bottom: 8px;
+  color: var(--color-green);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.audio-video-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
 }
 
 .audio-player-label {

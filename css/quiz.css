@@ -75,6 +75,27 @@
   outline-offset: 3px;
 }
 
+.quiz-form fieldset:disabled .quiz-option {
+  cursor: default;
+}
+
+.quiz-question-feedback {
+  margin-top: 20px;
+  padding: 16px;
+  border-left: 2px solid var(--color-green);
+  background: var(--color-panel);
+}
+
+.quiz-question-feedback p {
+  margin: 8px 0 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.quiz-question-feedback p:empty {
+  display: none;
+}
+
 #question-text:focus,
 #results-title:focus {
   outline: 2px solid var(--color-green);
@@ -85,6 +106,10 @@
   display: flex;
   justify-content: flex-end;
   margin-top: 24px;
+}
+
+.quiz-form-actions .quiz-button[hidden] {
+  display: none;
 }
 
 .quiz-main .quiz-button {

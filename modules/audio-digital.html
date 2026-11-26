@@ -30,7 +30,7 @@
       <div class="audio-intro page-width">
         <p class="eyebrow">CURSO PRINCIPAL · CONCEITOS ESSENCIAIS</p>
         <h1>Áudio Digital <span>para Sistemas Multimídia</span></h1>
-        <p class="audio-introduction">Da mensagem de voz à música: entenda o caminho do som em três etapas. As mídias de demonstração serão integradas posteriormente.</p>
+        <p class="audio-introduction">Da mensagem de voz à música: entenda o caminho do som em três etapas.</p>
       </div>
 
       <nav class="audio-index page-width" aria-label="Índice do curso">
@@ -53,7 +53,10 @@
           </article>
           <article class="audio-format-card" aria-labelledby="frequency-amplitude">
             <h3 id="frequency-amplitude">Frequência e amplitude</h3>
-            <p>Frequência é o número de ciclos por segundo, em hertz (Hz): em tons simples, maior frequência significa som mais agudo. Amplitude é o tamanho da variação do sinal; em condições comparáveis, maior amplitude de pressão significa maior intensidade, não uma nota mais aguda.</p>
+            <ul class="audio-concept-list">
+              <li><strong>Frequência:</strong> é o número de ciclos por segundo, em hertz (Hz). Em tons simples, maior frequência significa som mais agudo.</li>
+              <li><strong>Amplitude:</strong> é o tamanho da variação do sinal. Em condições comparáveis, maior amplitude de pressão significa maior intensidade, não uma nota mais aguda.</li>
+            </ul>
             <p><strong>Exemplo:</strong> podemos falar mais forte sem mudar a nota da voz. Flauta e violino podem tocar a mesma nota e soar diferentes pelo timbre. Para comparar frequência e amplitude, altere uma de cada vez.</p>
           </article>
           <article class="audio-format-card" aria-labelledby="analog-digital-signals">
@@ -62,9 +65,6 @@
             <p><strong>Exemplo:</strong> uma mensagem de voz é guardada como dados que o celular pode transmitir e reproduzir.</p>
           </article>
         </div>
-        <aside class="audio-media-slot" aria-label="Mídias planejadas para os fundamentos">
-          <p><strong>Mídias em preparação:</strong> fotografia original da captação e ilustração vetorial de uma onda.</p>
-        </aside>
       </section>
 
       <section class="audio-section page-width" aria-labelledby="recording-digitization">
@@ -125,23 +125,68 @@
                 <h4>Antes · Gravação original (WAV)</h4>
                 <p>Arquivo original fornecido pelo grupo.</p>
               </figcaption>
-              <audio controls preload="metadata" aria-label="Gravação original da voz em WAV">
-                <source src="../assets/audio/voz_original.wav" type="audio/wav">
-                Seu navegador não oferece suporte à reprodução deste arquivo WAV.
-              </audio>
+              <div class="audio-player-controls">
+                <audio controls preload="metadata" aria-label="Gravação original da voz em WAV">
+                  <source src="../assets/audio/voz_original.wav" type="audio/wav">
+                  Seu navegador não oferece suporte à reprodução deste arquivo WAV.
+                </audio>
+                <a class="audio-download" href="../assets/audio/voz_original.wav" download aria-label="Baixar gravação original em WAV" title="Baixar gravação original em WAV"><span aria-hidden="true">⤓</span></a>
+              </div>
+              <p class="media-production">Produção: voz gravada no Audacity.</p>
             </figure>
             <figure class="audio-player-card">
               <figcaption>
                 <h4>Depois · Gravação editada (WAV)</h4>
                 <p>Versão editada pelo grupo; os efeitos específicos aplicados não foram informados.</p>
               </figcaption>
-              <audio controls preload="metadata" aria-label="Gravação editada da voz em WAV">
-                <source src="../assets/audio/voz_editada.wav" type="audio/wav">
-                Seu navegador não oferece suporte à reprodução deste arquivo WAV.
-              </audio>
+              <div class="audio-player-controls">
+                <audio controls preload="metadata" aria-label="Gravação editada da voz em WAV">
+                  <source src="../assets/audio/voz_editada.wav" type="audio/wav">
+                  Seu navegador não oferece suporte à reprodução deste arquivo WAV.
+                </audio>
+                <a class="audio-download" href="../assets/audio/voz_editada.wav" download aria-label="Baixar gravação editada em WAV" title="Baixar gravação editada em WAV"><span aria-hidden="true">⤓</span></a>
+              </div>
+              <p class="media-production">Produção: gravação de voz editada no Audacity.</p>
             </figure>
           </div>
+          <section class="audio-video-demo" aria-labelledby="video-comparison-title">
+            <h4 id="video-comparison-title">Normalização de voz no Audacity</h4>
+            <p><strong>Normalização:</strong> ajusta o nível do áudio para que seu pico atinja um valor definido, sem remover ruídos ou corrigir distorções existentes.</p>
+            <p>Os vídeos apresentam uma comparação da forma de onda de uma gravação de voz antes e depois da normalização realizada no Audacity. Essa comparação permite observar as alterações na amplitude do sinal sonoro após o tratamento digital do áudio.</p>
+            <div class="audio-player-grid">
+              <figure>
+                <figcaption>Antes da edição</figcaption>
+                <video controls preload="metadata" aria-label="Vídeo da gravação de voz antes da normalização">
+                  <source src="../assets/video/video_original.mp4" type="video/mp4">
+                  Seu navegador não oferece suporte à reprodução deste vídeo.
+                </video>
+              </figure>
+              <figure>
+                <figcaption>Depois da edição</figcaption>
+                <video controls preload="metadata" aria-label="Vídeo da gravação de voz depois da normalização">
+                  <source src="../assets/video/video_editado.mp4" type="video/mp4">
+                  Seu navegador não oferece suporte à reprodução deste vídeo.
+                </video>
+              </figure>
+            </div>
+            <p class="media-production">Produção: gravação de tela do Audacity utilizando uma gravação de voz original e sua versão normalizada.</p>
+          </section>
         </div>
+        <figure class="audio-midi-preview" aria-labelledby="midi-preview-title">
+          <figcaption>
+            <h3 id="midi-preview-title">Prévia em áudio da composição MIDI</h3>
+            <p>A composição foi criada e exportada em MIDI no MuseScore Studio; esta prévia foi gerada a partir dela.</p>
+          </figcaption>
+          <div class="audio-player-controls">
+            <audio controls preload="metadata" aria-label="Prévia em MP3 da composição MIDI do grupo">
+              <source src="../assets/audio/Piano%20Multimida-Piano.mp3" type="audio/mpeg">
+              Seu navegador não oferece suporte à reprodução deste arquivo MP3.
+            </audio>
+            <a class="audio-download" href="../assets/audio/Piano%20Multimida-Piano.mp3" download aria-label="Baixar prévia da composição em MP3" title="Baixar prévia da composição em MP3"><span aria-hidden="true">⤓</span><span class="audio-download-format">MP3</span></a>
+            <a class="audio-download" href="../assets/midi/Piano%20Multimida-Piano.mid" download="Piano Multimida-Piano.mid" aria-label="Baixar composição MIDI original" title="Baixar composição MIDI original"><span aria-hidden="true">⤓</span><span class="audio-download-format">MIDI</span></a>
+          </div>
+          <p class="media-production">Produção: prévia em áudio gerada a partir da composição MIDI.</p>
+        </figure>
         <figure class="audio-digitization" aria-labelledby="digitization-title">
           <figcaption>
             <h3 id="digitization-title">Animação interativa: como o som se torna digital</h3>
@@ -149,6 +194,7 @@
           </figcaption>
           <div id="digitization-visual" hidden>
             <canvas id="digitization-canvas" width="720" height="300" role="img" aria-label="Sinal analógico com pontos de amostragem e níveis de quantização" aria-describedby="digitization-description digitization-legend">O sinal é medido em instantes regulares e cada medida é aproximada a um dos níveis disponíveis.</canvas>
+            <p class="media-production">Produção: animação criada com HTML5, CSS3 e JavaScript Canvas.</p>
             <ul id="digitization-legend" class="audio-signal-legend" aria-label="Legenda do esquema">
               <li><span class="audio-signal-line" aria-hidden="true"></span>Verde: sinal analógico (linha)</li>
               <li><span class="audio-signal-sample" aria-hidden="true"></span>Azul: amostragem (círculos)</li>
@@ -171,21 +217,11 @@
           <p id="digitization-status" class="audio-animation-status" role="status" aria-live="polite"></p>
           <noscript><p>A descrição do esquema e os cards abaixo explicam as etapas sem JavaScript.</p></noscript>
         </figure>
-
-        <aside class="audio-media-slot" aria-label="Mídias planejadas para a digitalização">
-          <p><strong>Mídias em preparação:</strong> gravação original e vídeo da captação.</p>
-        </aside>
       </section>
 
       <section class="audio-section page-width" aria-labelledby="formats-compression">
         <p class="eyebrow">03 · ESCOLHA DO ARQUIVO</p>
         <h2 id="formats-compression" tabindex="-1">Formatos e Qualidade</h2>
-
-        <section class="audio-topic" aria-labelledby="format-codec">
-          <h3 id="format-codec">Como escolher?</h3>
-          <p>O contêiner organiza o arquivo; o codec define sua codificação. Por exemplo, um arquivo M4A pode conter áudio AAC. O tamanho depende da duração, dos canais e da codificação: um arquivo maior não garante uma gravação melhor.</p>
-        </section>
-
         <section class="audio-topic" aria-labelledby="common-audio-formats">
           <h3 id="common-audio-formats">WAV, MP3, FLAC e AAC</h3>
           <div class="audio-format-grid">
@@ -198,11 +234,6 @@
               <h4 id="mp3-format">MP3</h4>
               <p>Compressão com perdas, que descarta parte da informação para reduzir o tamanho.</p>
               <p><strong>Uso:</strong> compartilhar áudio usando menos espaço.</p>
-              <p class="audio-player-label">Exemplo comprimido · voz editada</p>
-              <audio controls preload="metadata" aria-label="Exemplo MP3 comprimido da voz editada">
-                <source src="../assets/audio/voz_editada.mp3" type="audio/mpeg">
-                Seu navegador não oferece suporte à reprodução deste arquivo MP3.
-              </audio>
             </article>
             <article class="audio-format-card" aria-labelledby="flac-format">
               <h4 id="flac-format">FLAC</h4>
@@ -220,37 +251,37 @@
         <div class="audio-format-grid">
         <article class="audio-format-card" aria-labelledby="lossy-lossless">
           <h3 id="lossy-lossless">Compressão com perdas e sem perdas</h3>
-          <p>Sem perdas permite recuperar os dados de áudio; com perdas descarta parte deles. Converter MP3 para FLAC não restaura o que foi perdido.</p>
+          <ul class="audio-concept-list">
+            <li><strong>Sem perdas:</strong> permite recuperar os dados de áudio.</li>
+            <li><strong>Com perdas:</strong> descarta parte dos dados. Converter MP3 para FLAC não restaura o que foi perdido.</li>
+          </ul>
           <p><strong>Para comparar:</strong> use o mesmo trecho, duração e volume de reprodução semelhante, mudando apenas uma configuração por vez.</p>
         </article>
         <article class="audio-format-card" aria-labelledby="midi-events">
           <h3 id="midi-events">MIDI e áudio gravado</h3>
-          <p>MIDI registra eventos musicais, como notas e duração, não a forma de onda de uma gravação. Um instrumento ou sintetizador interpreta esses eventos para produzir som.</p>
+          <ul class="audio-concept-list">
+            <li>MIDI registra eventos musicais, como notas e duração, não a forma de onda de uma gravação.</li>
+            <li>Um instrumento ou sintetizador interpreta esses eventos para produzir som.</li>
+          </ul>
           <p><strong>Exemplo:</strong> a mesma sequência pode soar como piano ou flauta ao trocar o timbre.</p>
-          <div class="audio-midi-preview" aria-labelledby="midi-preview-title">
-            <h4 id="midi-preview-title">Prévia em áudio da composição</h4>
-            <p>O arquivo MIDI armazena instruções musicais; o áudio reproduzido foi gerado a partir dessas instruções.</p>
-            <audio controls preload="metadata" aria-label="Prévia em MP3 da composição MIDI do grupo">
-              <source src="../assets/audio/Piano%20Multimida-Piano.mp3" type="audio/mpeg">
-              Seu navegador não oferece suporte à reprodução deste arquivo MP3.
-            </audio>
-            <a class="audio-midi-download" href="../assets/midi/Piano%20Multimida-Piano.mid" download="Piano Multimida-Piano.mid">Baixar arquivo MIDI original (.mid)</a>
-          </div>
         </article>
         <article class="audio-format-card" aria-labelledby="mono-stereo">
           <h3 id="mono-stereo">Mono e estéreo</h3>
-          <p>Mono tem um canal; estéreo tem dois, normalmente esquerdo e direito. Mais canais não significam automaticamente mais qualidade.</p>
+          <ul class="audio-concept-list">
+            <li><strong>Mono:</strong> tem um canal.</li>
+            <li><strong>Estéreo:</strong> tem dois canais, normalmente esquerdo e direito. Mais canais não significam automaticamente mais qualidade.</li>
+          </ul>
           <p><strong>Exemplo:</strong> mono pode atender uma narração; estéreo ajuda a representar o espaço de uma cena.</p>
         </article>
         <article class="audio-format-card" aria-labelledby="noise-clipping">
           <h3 id="noise-clipping">Ruído e clipping</h3>
-          <p>Ruído é som indesejado, como um ventilador. Clipping é a distorção causada ao ultrapassar o limite do sinal; baixar o volume depois não recupera os picos cortados.</p>
+          <ul class="audio-concept-list">
+            <li><strong>Ruído:</strong> é som indesejado, como um ventilador.</li>
+            <li><strong>Clipping:</strong> é a distorção causada ao ultrapassar o limite do sinal; baixar o volume depois não recupera os picos cortados.</li>
+          </ul>
           <p><strong>Na gravação:</strong> escolha um ambiente tranquilo, teste o microfone e ajuste o ganho para evitar distorção.</p>
         </article>
         </div>
-        <aside class="audio-media-slot" aria-label="Mídias planejadas para formatos e qualidade">
-          <p><strong>Mídias em preparação:</strong> exemplos do mesmo áudio em diferentes formatos e composição MIDI com prévia renderizada.</p>
-        </aside>
       </section>
     </main>
 

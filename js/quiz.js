@@ -4,7 +4,13 @@ const questionText = document.querySelector("#question-text");
 const questionOptions = document.querySelector("#question-options");
 const questionProgress = document.querySelector("#question-progress");
 const quizProgress = document.querySelector("#quiz-progress");
+const submitAnswerButton = document.querySelector("#submit-answer");
 const nextQuestionButton = document.querySelector("#next-question");
+const nextQuestionLabel = document.querySelector("#next-question-label");
+const questionFeedback = document.querySelector("#question-feedback");
+const questionFeedbackStatus = document.querySelector("#question-feedback-status");
+const questionFeedbackAnswer = document.querySelector("#question-feedback-answer");
+const questionFeedbackExplanation = document.querySelector("#question-feedback-explanation");
 const quizResults = document.querySelector("#quiz-results");
 const resultsTitle = document.querySelector("#results-title");
 const scoreSummary = document.querySelector("#score-summary");
@@ -23,6 +29,13 @@ function renderQuestion(moveFocus) {
   questionProgress.textContent = `Pergunta ${currentQuestionIndex + 1} de ${questionsPerAttempt}`;
   quizProgress.value = currentQuestionIndex;
   questionOptions.replaceChildren();
+  questionFieldset.disabled = false;
+  questionFeedback.hidden = true;
+  questionFeedbackStatus.textContent = "";
+  questionFeedbackAnswer.textContent = "";
+  questionFeedbackExplanation.textContent = "";
+  submitAnswerButton.hidden = false;
+  nextQuestionButton.hidden = true;
 
   question.options.forEach((option, optionIndex) => {
     const label = document.createElement("label");
@@ -38,7 +51,7 @@ function renderQuestion(moveFocus) {
     questionOptions.append(label);
   });
 
-  nextQuestionButton.firstChild.textContent = currentQuestionIndex === questionsPerAttempt - 1 ? "Finalizar " : "Avançar ";
+  nextQuestionLabel.textContent = currentQuestionIndex === questionsPerAttempt - 1 ? "Finalizar" : "Avançar";
   if (moveFocus) {
     questionText.focus();
   }
@@ -105,7 +118,27 @@ quizForm.addEventListener("submit", (event) => {
     return;
   }
 
-  submittedAnswers.push({ question: attemptQuestions[currentQuestionIndex], selectedIndex: Number(selected.value) });
+  const question = attemptQuestions[currentQuestionIndex];
+  const selectedIndex = Number(selected.value);
+  const correct = selectedIndex === question.correctIndex;
+  submittedAnswers.push({ question, selectedIndex });
+  questionFeedbackStatus.className = correct ? "quiz-answer-correct" : "quiz-answer-incorrect";
+  questionFeedbackStatus.textContent = correct ? "Resposta correta" : "Resposta incorreta";
+  questionFeedbackAnswer.textContent = correct ? "" : `Resposta correta: ${question.options[question.correctIndex]}`;
+  questionFeedbackExplanation.textContent = question.explanation;
+  questionFieldset.disabled = true;
+  quizProgress.value = submittedAnswers.length;
+  questionFeedback.hidden = false;
+  submitAnswerButton.hidden = true;
+  nextQuestionButton.hidden = false;
+  nextQuestionButton.focus();
+});
+
+nextQuestionButton.addEventListener("click", () => {
+  if (attemptFinished || submittedAnswers.length !== currentQuestionIndex + 1) {
+    return;
+  }
+
   if (submittedAnswers.length === questionsPerAttempt) {
     attemptFinished = true;
     showResults();

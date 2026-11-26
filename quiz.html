@@ -32,7 +32,7 @@
         <p class="eyebrow">ÁUDIO DIGITAL PARA SISTEMAS MULTIMÍDIA</p>
         <h1>Quiz <span>Interativo</span></h1>
         <p>Cinco perguntas por tentativa.</p> 
-        <p>Responda e confira seu resultado com as explicações ao final.</p>
+        <p>Confira cada resposta e veja seu resultado completo ao final.</p>
       </div>
 
       <noscript><p>Ative o JavaScript para responder ao quiz. O <a href="modules/audio-digital.html">conteúdo do curso</a> continua disponível para leitura.</p></noscript>
@@ -44,8 +44,14 @@
           <legend><span id="question-text" tabindex="-1"></span></legend>
           <div id="question-options" class="quiz-options"></div>
         </fieldset>
+        <div id="question-feedback" class="quiz-question-feedback" role="status" aria-live="polite" hidden>
+          <strong id="question-feedback-status"></strong>
+          <p id="question-feedback-answer"></p>
+          <p id="question-feedback-explanation"></p>
+        </div>
         <div class="quiz-form-actions">
-          <button class="quiz-button" type="submit" id="next-question">Avançar <span class="card-arrow" aria-hidden="true"></span></button>
+          <button class="quiz-button" type="submit" id="submit-answer">Responder <span class="card-arrow" aria-hidden="true"></span></button>
+          <button class="quiz-button" type="button" id="next-question" hidden><span id="next-question-label">Avançar</span> <span class="card-arrow" aria-hidden="true"></span></button>
         </div>
       </form>
 
